@@ -1,1 +1,1 @@
-# Plan-Zbi-rek
+# Plan-Zbiorek
