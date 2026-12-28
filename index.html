@@ -470,7 +470,7 @@
 <body class="locked">
   <header>
     <div class="brand">
-      <strong>Plan zbiórek</strong><small>wersja 23</small>
+      <strong>Plan zbiórek</strong><small>wersja 24</small>
       <span id="roleBadge" class="pill-role">Tryb podglądu (tylko odczyt)</span>
     </div>
     <div class="controls">
@@ -2107,9 +2107,7 @@ function iconize() {
 function mapLink(place) {
   if (!place) return '-';
   if (place === ZOOM || place === HOLIDAY_PLACE) return `${escapeHtml(place)} ${svg(SHAPES.video)}`;
-  const parts = String(place).split(',');
-  const address = (parts.length > 1 ? parts.slice(1).join(',') : parts[0]).trim() + ', Stargard';
-  return `<a class="map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}">${escapeHtml(place)} ${svg(SHAPES.pin)}</a>`;
+  return escapeHtml(place); // sam adres, bez linku do mapy
 }
 let myGroup = localStorage.getItem('moja_grupa') || '';
 let swapId = '';
